@@ -44,13 +44,6 @@ const faq = [
   },
 ];
 
-const trabalhos = [
-  { foto: 'abertura-de-portas', titulo: 'Abertura de portas', texto: 'Porta trancada ou chave perdida? Vamos até você.' },
-  { foto: 'troca-de-miolo', titulo: 'Troca de miolo', texto: 'Segredo novo e chaves novas, sem trocar a fechadura.' },
-  { foto: 'copia-de-chaves', titulo: 'Cópia de chaves', texto: 'Yale, tetra, gorje, multiponto e mais.' },
-  { foto: 'abertura-de-cofres', titulo: 'Abertura de cofres', texto: 'Senha esquecida, chave perdida ou cofre travado.' },
-];
-
 const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro e preciso de: ${servico}.`);
 ---
 
@@ -108,7 +101,24 @@ const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro 
             </h3>
             <div class="services-grid">
               {servicosDaCategoria(c.nome).map((s) => (
-                <a class="service-card" href={wa(s.nome)} target="_blank" rel="noopener">
+                <a class="service-card has-media" href={wa(s.nome)} target="_blank" rel="noopener">
+                  {s.foto ? (
+                    <span class="service-media">
+                      <img
+                        src={`/fotos/${s.foto}-480.webp`}
+                        srcset={`/fotos/${s.foto}-480.webp 480w, /fotos/${s.foto}-800.webp 800w`}
+                        sizes="(max-width: 700px) 120px, 300px"
+                        width="480"
+                        height="360"
+                        alt={`${s.nome}: serviço da ${site.name}`}
+                        loading="lazy"
+                        decoding="async"
+                        style={s.pos ? `object-position:${s.pos}` : undefined}
+                      />
+                    </span>
+                  ) : (
+                    <span class="service-media service-media-icon"><Icon name={s.icon} size={64} /></span>
+                  )}
                   <span class="service-icon"><Icon name={s.icon} size={28} /></span>
                   <h4>{s.nome}</h4>
                   <p>{s.resumo}</p>
@@ -170,37 +180,6 @@ const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro 
           <Icon name="key" size={30} />
           <div><h3>Todos os tipos de chave</h3><p>Yale, tetra, gorje, multiponto, cadeado, carro, moto e cofre.</p></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft" id="trabalhos">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Nosso trabalho</span>
-        <h2>Chaveiro na prática</h2>
-        <p>Abertura, troca de segredo, cópias e cofres: serviços que fazemos todos os dias no ABC.</p>
-      </div>
-      <div class="works">
-        {trabalhos.map((t) => (
-          <a class="work" href={wa(t.titulo)} target="_blank" rel="noopener">
-            <img
-              src={`/fotos/${t.foto}-480.webp`}
-              srcset={`/fotos/${t.foto}-480.webp 480w, /fotos/${t.foto}-800.webp 800w`}
-              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 280px"
-              width="800"
-              height="530"
-              alt={`${t.titulo} feita por chaveiro da ${site.name}`}
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="work-info">
-              <strong>{t.titulo}</strong>
-              <span>{t.texto}</span>
-              <em><Icon name="whatsapp" size={16} /> Pedir no WhatsApp</em>
-            </span>
-          </a>
-        ))}
       </div>
     </div>
   </section>

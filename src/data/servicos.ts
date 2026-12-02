@@ -7,6 +7,10 @@ export interface Servico {
   categoria: Categoria;
   resumo: string;
   icon: IconName;
+  // Foto em public/fotos/<foto>-480.webp e -800.webp (opcional)
+  foto?: string;
+  // Enquadramento da foto no card (CSS object-position)
+  pos?: string;
 }
 
 export const categorias: { nome: Categoria; titulo: string; icon: IconName; id: string }[] = [
@@ -17,15 +21,15 @@ export const categorias: { nome: Categoria; titulo: string; icon: IconName; id: 
 
 export const servicos: Servico[] = [
   // Residencial
-  { categoria: 'Residencial', icon: 'door', nome: 'Abertura de portas', resumo: 'Porta trancada, chave perdida ou esquecida dentro. Abrimos casa, apartamento e comércio no local.' },
-  { categoria: 'Residencial', icon: 'key', nome: 'Cópia de chaves', resumo: 'Yale, tetra, gorje, multiponto, cadeado, armário e caixa de correio.' },
-  { categoria: 'Residencial', icon: 'cylinder', nome: 'Troca de miolo (segredo)', resumo: 'Mudou de casa ou perdeu a chave? Trocamos o segredo sem trocar a fechadura.' },
-  { categoria: 'Residencial', icon: 'lock', nome: 'Instalação e troca de fechaduras', resumo: 'Fechaduras de porta, tetra, multiponto, trancas, trincos e ferrolhos.' },
-  { categoria: 'Residencial', icon: 'shield', nome: 'Conserto de fechaduras', resumo: 'Fechadura emperrada, chave que não gira, lingueta travada ou maçaneta solta.' },
-  { categoria: 'Residencial', icon: 'digital', nome: 'Fechadura digital', resumo: 'Instalação, configuração de senhas e digitais, e manutenção de fechaduras eletrônicas.' },
+  { categoria: 'Residencial', icon: 'door', foto: 'abertura-de-portas', pos: '45% 50%', nome: 'Abertura de portas', resumo: 'Porta trancada, chave perdida ou esquecida dentro. Abrimos casa, apartamento e comércio no local.' },
+  { categoria: 'Residencial', icon: 'key', foto: 'copia-de-chaves', pos: '55% 40%', nome: 'Cópia de chaves', resumo: 'Yale, tetra, gorje, multiponto, cadeado, armário e caixa de correio.' },
+  { categoria: 'Residencial', icon: 'cylinder', foto: 'troca-de-miolo', pos: '40% 50%', nome: 'Troca de miolo (segredo)', resumo: 'Mudou de casa ou perdeu a chave? Trocamos o segredo sem trocar a fechadura.' },
+  { categoria: 'Residencial', icon: 'lock', foto: 'instalacao-de-fechaduras', pos: '30% 40%', nome: 'Instalação e troca de fechaduras', resumo: 'Fechaduras de porta, tetra, multiponto, trancas, trincos e ferrolhos.' },
+  { categoria: 'Residencial', icon: 'shield', foto: 'conserto-de-fechaduras', pos: '60% 55%', nome: 'Conserto de fechaduras', resumo: 'Fechadura emperrada, chave que não gira, lingueta travada ou maçaneta solta.' },
+  { categoria: 'Residencial', icon: 'digital', foto: 'fechadura-digital', pos: '30% 35%', nome: 'Fechadura digital', resumo: 'Instalação, configuração de senhas e digitais, e manutenção de fechaduras eletrônicas.' },
   { categoria: 'Residencial', icon: 'broken', nome: 'Chave quebrada na fechadura', resumo: 'Retiramos o pedaço preso no miolo e fazemos chave nova.' },
   { categoria: 'Residencial', icon: 'gate', nome: 'Fechadura de portão e elétrica', resumo: 'Instalação e conserto de fechadura elétrica, de portão e cadeados.' },
-  { categoria: 'Residencial', icon: 'safe', nome: 'Abertura de cofres', resumo: 'Senha esquecida, chave perdida ou cofre eletrônico travado.' },
+  { categoria: 'Residencial', icon: 'safe', foto: 'abertura-de-cofres', pos: '55% 45%', nome: 'Abertura de cofres', resumo: 'Senha esquecida, chave perdida ou cofre eletrônico travado.' },
   // Automotivo
   { categoria: 'Automotivo', icon: 'car', nome: 'Abertura de carros', resumo: 'Chave trancada dentro ou perdida. Abrimos sem quebrar vidro, onde o carro estiver.' },
   { categoria: 'Automotivo', icon: 'keyCar', nome: 'Cópia de chave de carro', resumo: 'Chave simples, gorje (laser), canivete e codificada. Faça sua chave reserva.' },

@@ -2,22 +2,22 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { site, whatsappUrl } from '../data/site';
-import { servicos } from '../data/servicos';
-import { bairros, bairroPath } from '../data/bairros';
+import { categorias, servicosDaCategoria } from '../data/servicos';
+import { cidades } from '../data/bairros';
 
 const year = new Date().getFullYear();
 const e = site.endereco;
 const enderecoTexto = [e.rua, e.bairro, e.cidade].filter(Boolean).join(', ');
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="contato">
   <div class="container footer-grid">
     <div class="footer-brand">
       <Logo size="lg" />
       <p>Chaveiro residencial, automotivo e comercial no {site.regiao}. Atendemos na loja e no local: casa, empresa ou onde o carro estiver.</p>
       <ul class="footer-contact">
-        <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
-        <li><a href={site.tel}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {site.phoneDisplay}</a></li>
+        <li><a href={site.tel}><Icon name="phone" size={18} /> Ligar {site.phoneDisplay}</a></li>
         <li><Icon name="clock" size={18} /> {site.horario}</li>
         {enderecoTexto && <li><Icon name="store" size={18} /> {enderecoTexto}</li>}
       </ul>
@@ -25,18 +25,13 @@ const enderecoTexto = [e.rua, e.bairro, e.cidade].filter(Boolean).join(', ');
     <div>
       <h2 class="footer-title">Serviços</h2>
       <ul class="footer-links">
-        {servicos.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+        {categorias.map((c) => <li><a href={`#${c.id}`}>{c.titulo} ({servicosDaCategoria(c.nome).length} serviços)</a></li>)}
       </ul>
     </div>
     <div>
-      <h2 class="footer-title">Chaveiro por região</h2>
+      <h2 class="footer-title">Cidades atendidas</h2>
       <ul class="footer-links">
-        {bairros.map((b) => <li><a href={bairroPath(b)}>Chaveiro em {b.nome}</a></li>)}
-      </ul>
-      <h2 class="footer-title">Conteúdo</h2>
-      <ul class="footer-links">
-        <li><a href="/blog/">Dicas</a></li>
-        <li><a href="/areas-atendidas/">Áreas atendidas</a></li>
+        {cidades.map((c) => <li><a href="#areas">Chaveiro em {c.nome}</a></li>)}
       </ul>
     </div>
   </div>

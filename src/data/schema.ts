@@ -1,15 +1,18 @@
 import { site } from './site';
-import { bairros, ordemCidades } from './bairros';
-import type { Faq, Servico } from './servicos';
+import { cidades } from './bairros';
+import { servicos } from './servicos';
 
-const businessId = `${site.url}/#empresa`;
+export interface Faq {
+  q: string;
+  a: string;
+}
 
 export function localBusinessSchema() {
   const e = site.endereco;
   return {
     '@context': 'https://schema.org',
     '@type': 'Locksmith',
-    '@id': businessId,
+    '@id': `${site.url}/#empresa`,
     name: site.name,
     url: site.url,
     logo: `${site.url}/logo.svg`,
@@ -26,10 +29,15 @@ export function localBusinessSchema() {
       addressRegion: site.state,
       addressCountry: 'BR',
     },
-    areaServed: [
-      ...ordemCidades.map((c) => ({ '@type': 'City', name: `${c} - SP` })),
-      ...bairros.filter((b) => !b.ehCidade).map((b) => ({ '@type': 'Place', name: `${b.nome}, ${b.cidade} - SP` })),
-    ],
+    areaServed: cidades.map((c) => ({ '@type': 'City', name: `${c.nome} - SP` })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Serviços de chaveiro',
+      itemListElement: servicos.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.nome, description: s.resumo },
+      })),
+    },
   };
 }
 
@@ -42,30 +50,5 @@ export function faqSchema(faq: Faq[]) {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
-  };
-}
-
-export function breadcrumbSchema(items: { name: string; path: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((it, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: it.name,
-      item: new URL(it.path, site.url).href,
-    })),
-  };
-}
-
-export function serviceSchema(s: Servico, area = site.regiao) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: s.nome,
-    serviceType: s.keyword,
-    description: s.metaDescription,
-    provider: { '@id': businessId },
-    areaServed: { '@type': 'Place', name: area },
   };
 }

@@ -1,6 +1,6 @@
-# CR Chaveiro · site
+# CR Chaveiro · site (página única)
 
-Site do CR Chaveiro (chaveiro residencial, automotivo e comercial no ABC Paulista). Feito com [Astro](https://astro.build), gera páginas estáticas e é publicado na Vercel.
+Site de página única do CR Chaveiro (chaveiro residencial, automotivo e comercial no ABC Paulista). Feito com [Astro](https://astro.build), gera HTML estático e é publicado na Vercel.
 
 ## Rodar localmente
 
@@ -16,9 +16,6 @@ npm run build    # gera dist/
 | --- | --- |
 | WhatsApp/telefone, nome, horário, endereço da loja, GTM | `src/data/site.ts` |
 | Domínio | `src/data/url.mjs` (e `public/robots.txt`) |
-| Serviços (textos, FAQ, SEO) | `src/data/servicos.ts` |
-| Cidades e bairros atendidos | `src/data/bairros.ts` |
-| Dicas (blog) | `src/content/blog/*.md` |
-| Fotos reais | `fotos/<slug-do-serviço>/` (convertidas no build) |
-
-Cada serviço vira `/servicos/<slug>/`, cada cidade/bairro vira `/chaveiro-em-<slug>/` e cada dica vira `/blog/<arquivo>/`.
+| Serviços | `src/data/servicos.ts` |
+| Cidades e bairros | `src/data/bairros.ts` |
+| Textos da página e perguntas frequentes | `src/pages/index.astro` |

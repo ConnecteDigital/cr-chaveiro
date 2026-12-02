@@ -2,14 +2,12 @@
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
-import ServiceCard from '../components/ServiceCard.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
-import { servicosPorCategoria } from '../data/servicos';
-import { bairrosPorCidade, bairroPath, cidadesPrioritarias, ordemCidades } from '../data/bairros';
+import { site, whatsappUrl } from '../data/site';
+import { categorias, servicosDaCategoria } from '../data/servicos';
+import { cidades } from '../data/bairros';
 import { faqSchema } from '../data/schema';
-import { getCollection } from 'astro:content';
 
 const faq = [
   {
@@ -21,12 +19,24 @@ const faq = [
     a: 'Atendemos em horário comercial e também em emergências, como porta trancada ou chave perdida. Chame no WhatsApp ou ligue para saber a disponibilidade na hora.',
   },
   {
-    q: 'Vocês fazem chave de carro com chip?',
-    a: 'Sim. Fazemos cópia e chave nova codificada (com chip/transponder), chave canivete e programação de controle, inclusive quando todas as chaves foram perdidas.',
+    q: 'Vocês abrem porta sem quebrar a fechadura?',
+    a: 'Na maior parte dos casos, sim. Usamos ferramentas de abertura que preservam a porta e a fechadura. Em fechaduras muito antigas ou danificadas pode ser preciso trocar o miolo, e você é informado no local.',
   },
   {
-    q: 'Quais cidades vocês atendem?',
-    a: `Atendemos ${ordemCidades.join(', ')}.`,
+    q: 'Precisa comprovar que o imóvel ou o carro é meu?',
+    a: 'Sim. Por segurança, pedimos um documento com o endereço do imóvel ou o documento do veículo. Isso protege você e o seu patrimônio.',
+  },
+  {
+    q: 'Perdi todas as chaves do carro. Tem solução?',
+    a: 'Na maioria dos modelos, sim. Fazemos a chave nova e codificamos o chip no local onde o carro está, sem precisar levar à concessionária. É necessário o documento do veículo.',
+  },
+  {
+    q: 'Qual a diferença entre trocar o miolo e trocar a fechadura?',
+    a: 'Trocar o miolo muda o segredo e as chaves, mantendo a fechadura. A troca completa é indicada quando a fechadura está quebrada, gasta ou quando você quer um modelo mais seguro.',
+  },
+  {
+    q: 'A chave quebrou dentro da fechadura. O que eu faço?',
+    a: 'Não use cola, grampo ou alicate: isso empurra o pedaço para dentro e estraga o miolo. Guarde a parte que ficou na sua mão e chame um chaveiro, que retira o pedaço com extrator e faz uma chave nova.',
   },
   {
     q: 'Como peço um chaveiro?',
@@ -34,16 +44,7 @@ const faq = [
   },
 ];
 
-const grupos = servicosPorCategoria();
-const tituloCategoria: Record<string, string> = {
-  Residencial: 'Chaveiro residencial',
-  Automotivo: 'Chaveiro automotivo',
-  Comercial: 'Chaveiro comercial',
-};
-
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
-  .slice(0, 3);
+const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro e preciso de: ${servico}.`);
 ---
 
 <Base
@@ -51,7 +52,7 @@ const posts = (await getCollection('blog'))
   description={site.description}
   schema={[faqSchema(faq)]}
 >
-  <section class="hero hero-home">
+  <section class="hero hero-home" id="inicio">
     <svg class="hero-key" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.7 12.3L20 3" /><path d="M16 7l3 3M18.5 4.5l2 2" />
     </svg>
@@ -70,10 +71,10 @@ const posts = (await getCollection('blog'))
 
   <section class="trust" aria-label="Diferenciais">
     <div class="container trust-grid">
-      <div class="trust-item"><Icon name="door" size={34} /><div><strong>Residencial</strong><span>Portas, fechaduras e chaves</span></div></div>
-      <div class="trust-item"><Icon name="car" size={34} /><div><strong>Automotivo</strong><span>Abertura e chave codificada</span></div></div>
-      <div class="trust-item"><Icon name="route" size={34} /><div><strong>No local</strong><span>Casa, empresa ou rua</span></div></div>
-      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>ABC Paulista</strong><span>7 cidades atendidas</span></div></div>
+      <a class="trust-item" href="#residencial"><Icon name="door" size={34} /><div><strong>Residencial</strong><span>Portas, fechaduras e chaves</span></div></a>
+      <a class="trust-item" href="#automotivo"><Icon name="car" size={34} /><div><strong>Automotivo</strong><span>Abertura e chave codificada</span></div></a>
+      <a class="trust-item" href="#comercial"><Icon name="building" size={34} /><div><strong>Comercial</strong><span>Empresas e condomínios</span></div></a>
+      <a class="trust-item" href="#areas"><Icon name="pin" size={34} /><div><strong>ABC Paulista</strong><span>7 cidades atendidas</span></div></a>
     </div>
   </section>
 
@@ -82,17 +83,23 @@ const posts = (await getCollection('blog'))
       <div class="section-head">
         <span class="eyebrow">Nossos serviços</span>
         <h2>Tudo que um chaveiro faz, em um só lugar</h2>
-        <p>Da cópia de chave simples à codificação de chave com chip: atendemos residências, carros, motos e empresas.</p>
+        <p>Da cópia de chave simples à codificação de chave com chip. Toque em um serviço para pedir direto no WhatsApp.</p>
       </div>
       {
-        grupos.map((g) => (
-          <div class="service-group">
+        categorias.map((c) => (
+          <div class="service-group" id={c.id}>
             <h3 class="service-group-title">
-              <Icon name={g.categoria === 'Automotivo' ? 'car' : g.categoria === 'Comercial' ? 'building' : 'door'} size={26} />
-              {tituloCategoria[g.categoria]}
+              <Icon name={c.icon} size={26} /> {c.titulo}
             </h3>
             <div class="services-grid">
-              {g.servicos.map((s) => <ServiceCard servico={s} />)}
+              {servicosDaCategoria(c.nome).map((s) => (
+                <a class="service-card" href={wa(s.nome)} target="_blank" rel="noopener">
+                  <span class="service-icon"><Icon name={s.icon} size={28} /></span>
+                  <h4>{s.nome}</h4>
+                  <p>{s.resumo}</p>
+                  <span class="service-more"><Icon name="whatsapp" size={18} /> Pedir no WhatsApp</span>
+                </a>
+              ))}
             </div>
           </div>
         ))
@@ -100,7 +107,7 @@ const posts = (await getCollection('blog'))
     </div>
   </section>
 
-  <section class="section section-dark">
+  <section class="section section-dark" id="como-funciona">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Como funciona</span>
@@ -157,25 +164,21 @@ const posts = (await getCollection('blog'))
   <section class="section section-soft" id="areas">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Áreas atendidas</span>
-        <h2>Chaveiro perto de você</h2>
-        <p>Atendemos todo o ABC Paulista, com foco em Santo André, São Bernardo do Campo e São Caetano do Sul.</p>
+        <span class="eyebrow">Onde atendemos</span>
+        <h2>Chaveiro em todo o ABC Paulista</h2>
+        <p>Vamos até você nas 7 cidades do ABC, com foco em Santo André, São Bernardo do Campo e São Caetano do Sul.</p>
       </div>
       <div class="zones">
         {
-          bairrosPorCidade().map((g) => (
-            <div class:list={['zone', { 'is-priority': cidadesPrioritarias.includes(g.cidade) }]}>
+          cidades.map((c) => (
+            <div class:list={['zone', { 'is-priority': c.foco }]}>
               <h3>
-                {g.cidade}
-                {cidadesPrioritarias.includes(g.cidade) && <span class="tag">Foco</span>}
+                Chaveiro em {c.nome}
+                {c.foco && <span class="tag">Foco</span>}
               </h3>
               <ul>
-                {g.bairros.map((b) => (
-                  <li>
-                    <a href={bairroPath(b)}>
-                      <Icon name="pin" size={16} /> Chaveiro em {b.nome}
-                    </a>
-                  </li>
+                {c.bairros.map((b) => (
+                  <li><Icon name="pin" size={16} /> {b}</li>
                 ))}
               </ul>
             </div>
@@ -185,29 +188,7 @@ const posts = (await getCollection('blog'))
     </div>
   </section>
 
-  {
-    posts.length > 0 && (
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">Dicas</span>
-            <h2>Dicas de chaveiro</h2>
-          </div>
-          <div class="posts">
-            {posts.map((p) => (
-              <a class="post-card" href={`/blog/${p.id}/`}>
-                <time datetime={p.data.data.toISOString()}>{p.data.data.toLocaleDateString('pt-BR')}</time>
-                <h3>{p.data.titulo}</h3>
-                <p>{p.data.descricao}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="section section-soft">
+  <section class="section" id="duvidas">
     <div class="container" style="max-width: 860px">
       <div class="section-head">
         <span class="eyebrow">Dúvidas frequentes</span>

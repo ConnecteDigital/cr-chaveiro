@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { servicosPorCategoria } from '../data/servicos';
+import { bairrosPorCidade, bairroPath, cidadesPrioritarias, ordemCidades } from '../data/bairros';
+import { faqSchema } from '../data/schema';
+import { getCollection } from 'astro:content';
+
+const faq = [
+  {
+    q: 'Vocês atendem no local?',
+    a: `Sim. Vamos até a sua casa, empresa ou até onde o carro estiver, em todas as cidades do ${site.regiao}. Também atendemos na nossa loja.`,
+  },
+  {
+    q: 'Qual o horário de atendimento?',
+    a: 'Atendemos em horário comercial e também em emergências, como porta trancada ou chave perdida. Chame no WhatsApp ou ligue para saber a disponibilidade na hora.',
+  },
+  {
+    q: 'Vocês fazem chave de carro com chip?',
+    a: 'Sim. Fazemos cópia e chave nova codificada (com chip/transponder), chave canivete e programação de controle, inclusive quando todas as chaves foram perdidas.',
+  },
+  {
+    q: 'Quais cidades vocês atendem?',
+    a: `Atendemos ${ordemCidades.join(', ')}.`,
+  },
+  {
+    q: 'Como peço um chaveiro?',
+    a: 'É só chamar no WhatsApp ou ligar. Diga o que aconteceu e o endereço; se for carro, informe marca, modelo e ano. Uma foto da fechadura ou da chave ajuda bastante.',
+  },
+];
+
+const grupos = servicosPorCategoria();
+const tituloCategoria: Record<string, string> = {
+  Residencial: 'Chaveiro residencial',
+  Automotivo: 'Chaveiro automotivo',
+  Comercial: 'Chaveiro comercial',
+};
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 3);
+---
+
+<Base
+  title="Chaveiro no ABC Paulista | Residencial e Automotivo | CR Chaveiro"
+  description={site.description}
+  schema={[faqSchema(faq)]}
+>
+  <section class="hero hero-home">
+    <svg class="hero-key" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.7 12.3L20 3" /><path d="M16 7l3 3M18.5 4.5l2 2" />
+    </svg>
+    <div class="container hero-center">
+      <span class="eyebrow">Santo André · São Bernardo · São Caetano · Diadema · Mauá</span>
+      <h1>Chaveiro no ABC Paulista: <em>residencial e automotivo</em></h1>
+      <p class="hero-lead">Abertura de portas e carros, cópia de chaves, troca de miolo e chave codificada. Vamos até você.</p>
+      <CtaButtons />
+      <ul class="hero-badges">
+        <li><Icon name="route" size={22} /> <span>Atendemos no local</span></li>
+        <li><Icon name="chip" size={22} /> <span>Chave com chip</span></li>
+        <li><Icon name="store" size={22} /> <span>Loja física</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Diferenciais">
+    <div class="container trust-grid">
+      <div class="trust-item"><Icon name="door" size={34} /><div><strong>Residencial</strong><span>Portas, fechaduras e chaves</span></div></div>
+      <div class="trust-item"><Icon name="car" size={34} /><div><strong>Automotivo</strong><span>Abertura e chave codificada</span></div></div>
+      <div class="trust-item"><Icon name="route" size={34} /><div><strong>No local</strong><span>Casa, empresa ou rua</span></div></div>
+      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>ABC Paulista</strong><span>7 cidades atendidas</span></div></div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nossos serviços</span>
+        <h2>Tudo que um chaveiro faz, em um só lugar</h2>
+        <p>Da cópia de chave simples à codificação de chave com chip: atendemos residências, carros, motos e empresas.</p>
+      </div>
+      {
+        grupos.map((g) => (
+          <div class="service-group">
+            <h3 class="service-group-title">
+              <Icon name={g.categoria === 'Automotivo' ? 'car' : g.categoria === 'Comercial' ? 'building' : 'door'} size={26} />
+              {tituloCategoria[g.categoria]}
+            </h3>
+            <div class="services-grid">
+              {g.servicos.map((s) => <ServiceCard servico={s} />)}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do chamado à porta aberta</h2>
+        <p>Simples e rápido: você chama, a gente vai até você e resolve.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <h3>Chame no WhatsApp ou ligue</h3>
+          <p>Conte o que aconteceu e mande o endereço. Se for carro, informe marca, modelo e ano.</p>
+        </div>
+        <div class="step-card">
+          <h3>O chaveiro vai até você</h3>
+          <p>Atendemos em casa, na empresa ou onde o carro estiver, em todo o {site.regiao}.</p>
+        </div>
+        <div class="step-card">
+          <h3>Problema resolvido</h3>
+          <p>Abrimos, copiamos, trocamos ou consertamos e testamos tudo na sua frente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Por que a {site.name}</span>
+        <h2>Chaveiro de confiança no ABC</h2>
+        <p>Equipamentos para chaves residenciais, automotivas e codificadas, com atendimento na loja ou no seu endereço.</p>
+      </div>
+      <div class="features features-4">
+        <div class="feature">
+          <Icon name="route" size={30} />
+          <div><h3>Atendimento no local</h3><p>Ficou na rua? Vamos até a sua casa, empresa ou até onde o carro está.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="chip" size={30} />
+          <div><h3>Chave codificada</h3><p>Codificamos chaves com chip e programamos controles das principais marcas.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="store" size={30} />
+          <div><h3>Loja física</h3><p>Prefere vir até nós? Faça cópias e tire dúvidas direto na loja.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="key" size={30} />
+          <div><h3>Todos os tipos de chave</h3><p>Yale, tetra, gorje, multiponto, cadeado, carro, moto e cofre.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <section class="section section-soft" id="areas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Áreas atendidas</span>
+        <h2>Chaveiro perto de você</h2>
+        <p>Atendemos todo o ABC Paulista, com foco em Santo André, São Bernardo do Campo e São Caetano do Sul.</p>
+      </div>
+      <div class="zones">
+        {
+          bairrosPorCidade().map((g) => (
+            <div class:list={['zone', { 'is-priority': cidadesPrioritarias.includes(g.cidade) }]}>
+              <h3>
+                {g.cidade}
+                {cidadesPrioritarias.includes(g.cidade) && <span class="tag">Foco</span>}
+              </h3>
+              <ul>
+                {g.bairros.map((b) => (
+                  <li>
+                    <a href={bairroPath(b)}>
+                      <Icon name="pin" size={16} /> Chaveiro em {b.nome}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Dicas</span>
+            <h2>Dicas de chaveiro</h2>
+          </div>
+          <div class="posts">
+            {posts.map((p) => (
+              <a class="post-card" href={`/blog/${p.id}/`}>
+                <time datetime={p.data.data.toISOString()}>{p.data.data.toLocaleDateString('pt-BR')}</time>
+                <h3>{p.data.titulo}</h3>
+                <p>{p.data.descricao}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section-soft">
+    <div class="container" style="max-width: 860px">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Precisa de um chaveiro agora?" />
+</Base>

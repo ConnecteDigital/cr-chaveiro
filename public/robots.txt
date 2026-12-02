@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crchaveiro.com.br/sitemap-index.xml

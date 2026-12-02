@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { site } from '../../data/site';
+import { servicosPorCategoria } from '../../data/servicos';
+import { breadcrumbSchema } from '../../data/schema';
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos/' },
+];
+---
+
+<Base
+  title={`Serviços de Chaveiro no ABC Paulista | ${site.name}`}
+  description="Todos os serviços da CR Chaveiro: abertura de portas e carros, cópia de chaves, troca de miolo, fechaduras, fechadura digital, chave codificada, cofres e mais."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Serviços</span>
+      <h1>Serviços de chaveiro no ABC</h1>
+      <p class="hero-lead">Residencial, automotivo e comercial. Atendemos na loja e no local.</p>
+      <CtaButtons />
+    </div>
+  </section>
+  <section class="section section-soft">
+    <div class="container">
+      {
+        servicosPorCategoria().map((g) => (
+          <div class="service-group">
+            <h2 class="service-group-title">Chaveiro {g.categoria.toLowerCase()}</h2>
+            <div class="services-grid">
+              {g.servicos.map((s) => <ServiceCard servico={s} />)}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Base>

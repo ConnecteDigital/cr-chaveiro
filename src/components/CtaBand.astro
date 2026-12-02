@@ -1,0 +1,26 @@
+---
+import CtaButtons from './CtaButtons.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  message?: string;
+}
+
+const {
+  title = 'Ficou trancado ou perdeu a chave?',
+  text = `Chame a ${site.name}: vamos até você em qualquer cidade do ${site.regiao}.`,
+  message,
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <CtaButtons message={message} />
+  </div>
+</section>

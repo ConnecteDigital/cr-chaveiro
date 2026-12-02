@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { site } from '../data/site';
+import { servicos, servicosDestaque } from '../data/servicos';
+import { bairros, bairroPath, local, type Bairro } from '../data/bairros';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+
+export function getStaticPaths() {
+  return bairros.map((bairro) => ({ params: { slug: bairro.slug }, props: { bairro } }));
+}
+
+interface Props {
+  bairro: Bairro;
+}
+
+const { bairro } = Astro.props;
+const path = bairroPath(bairro);
+const onde = local(bairro);
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Áreas atendidas', path: '/areas-atendidas/' },
+  { name: `Chaveiro em ${bairro.nome}`, path },
+];
+const faq = [
+  {
+    q: `Vocês vão até o local ${onde}?`,
+    a: `Sim. Atendemos ${onde} e região no local: casa, apartamento, empresa ou onde o carro estiver.`,
+  },
+  {
+    q: `Fazem abertura de carro ${onde}?`,
+    a: `Sim. O chaveiro automotivo vai até o veículo ${onde}, abre sem quebrar vidro e, se precisar, faz chave nova, inclusive codificada.`,
+  },
+  {
+    q: `Atendem também ${bairro.vizinhos.slice(0, 2).join(' e ')}?`,
+    a: `Sim. Além de ${bairro.nome}, atendemos ${bairro.vizinhos.join(', ')} e todo o ${site.regiao}.`,
+  },
+  {
+    q: 'Qual o horário de atendimento?',
+    a: 'Atendemos em horário comercial e também em emergências. Chame no WhatsApp ou ligue para saber a disponibilidade na hora.',
+  },
+];
+const outros = bairros.filter((b) => b.slug !== bairro.slug);
+const msg = `Olá! Vim pelo site da CR Chaveiro e preciso de um chaveiro ${onde}.`;
+const regiaoTexto = bairro.ehCidade ? site.regiao : `${bairro.cidade} (${site.regiao})`;
+---
+
+<Base
+  title={`Chaveiro em ${bairro.nome} | Residencial e Automotivo | ${site.name}`}
+  description={`Chaveiro ${onde}, ${regiaoTexto}: abertura de portas e carros, cópia de chaves, troca de miolo e chave codificada. Atendemos no local. Chame no WhatsApp.`}
+  schema={[faqSchema(faq), breadcrumbSchema(crumbs)]}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">{bairro.ehCidade ? site.regiao : bairro.cidade} · SP</span>
+      <h1>Chaveiro em {bairro.nome}</h1>
+      <p class="hero-lead">
+        Precisa de chaveiro {onde}? A {site.name} vai até você para abrir portas e carros, fazer cópias de chaves,
+        trocar miolos e fechaduras e codificar chaves com chip.
+      </p>
+      <CtaButtons message={msg} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        <h2>Chaveiro residencial e automotivo {onde}</h2>
+        <p>{bairro.sobre}</p>
+        <p>
+          Atendemos {onde} e nos arredores, como {bairro.vizinhos.join(', ')}. Mande uma mensagem com o que
+          aconteceu e o endereço, e o chaveiro vai até você.
+        </p>
+
+        <h2>O que fazemos {onde}</h2>
+        <ul>
+          <li>Abertura de portas de casa, apartamento e comércio</li>
+          <li>Cópia de chaves Yale, tetra, gorje, multiponto e cadeado</li>
+          <li>Troca de miolo, instalação e conserto de fechaduras</li>
+          <li>Fechadura digital e fechadura elétrica de portão</li>
+          <li>Abertura de carros e cópia de chave automotiva</li>
+          <li>Chave codificada com chip, canivete e controle</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        <FaqList items={faq} />
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h2>Chaveiro em {bairro.nome}</h2>
+          <p>Fale com a gente pelo WhatsApp ou por telefone.</p>
+          <CtaButtons message={msg} size="md" />
+        </div>
+        <div class="side-list">
+          <h2>Outras regiões</h2>
+          <ul>
+            {outros.map((b) => <li><a href={bairroPath(b)}>Chaveiro em {b.nome}</a></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Serviços {onde}</span>
+        <h2>Serviços de chaveiro em {bairro.nome}</h2>
+      </div>
+      <div class="services-grid">
+        {(servicosDestaque.length ? servicosDestaque : servicos).map((s) => <ServiceCard servico={s} />)}
+      </div>
+      <p style="margin-top:24px"><a href="/servicos/">Ver todos os serviços →</a></p>
+    </div>
+  </section>
+
+  <CtaBand title={`Chaveiro em ${bairro.nome}`} message={msg} />
+</Base>

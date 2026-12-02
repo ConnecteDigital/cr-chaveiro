@@ -35,7 +35,7 @@ export const servicos: Servico[] = [
   { categoria: 'Automotivo', icon: 'keyCar', foto: 'copia-chave-carro', pos: '45% 55%', nome: 'Cópia de chave de carro', resumo: 'Chave simples, gorje (laser), canivete e codificada. Faça sua chave reserva.' },
   { categoria: 'Automotivo', icon: 'chip', foto: 'chave-codificada', pos: '50% 35%', nome: 'Chave codificada (chip)', resumo: 'Codificação de transponder e imobilizador, inclusive com perda de todas as chaves.' },
   { categoria: 'Automotivo', icon: 'remote', foto: 'chave-canivete', pos: '55% 55%', nome: 'Chave canivete e controle', resumo: 'Chave canivete nova, troca de carcaça, conserto de botões e programação.' },
-  { categoria: 'Automotivo', icon: 'bolt', nome: 'Conserto de ignição', resumo: 'Chave que não gira, volante travado, miolo de ignição gasto ou danificado.' },
+  { categoria: 'Automotivo', icon: 'bolt', foto: 'conserto-de-ignicao', pos: '55% 60%', nome: 'Conserto de ignição', resumo: 'Chave que não gira, volante travado, miolo de ignição gasto ou danificado.' },
   { categoria: 'Automotivo', icon: 'moto', foto: 'chave-de-moto', pos: '45% 45%', nome: 'Chave de moto', resumo: 'Cópia, chave nova em caso de perda, chave com chip, baú e tanque.' },
   // Comercial
   { categoria: 'Comercial', icon: 'building', foto: 'empresas-e-condominios', pos: '60% 40%', nome: 'Empresas e condomínios', resumo: 'Troca de segredo após saída de funcionários, cópias em quantidade e manutenção.' },

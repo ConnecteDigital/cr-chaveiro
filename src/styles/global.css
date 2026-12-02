@@ -530,3 +530,12 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
   .service-card.has-media .btn-card { margin: 8px 12px 12px 0; width: auto; padding: 10px 14px; font-size: .95rem; gap: 8px; }
   .service-card.has-media .btn-card svg { width: 18px; height: 18px; }
 }
+
+/* topo: sem cor de fundo, só a foto levemente escurecida */
+.hero-home::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .45) 45%, rgba(0, 0, 0, .62) 100%);
+}
+.hero-home .hero-center h1,
+.hero-home .hero-center .hero-lead,
+.hero-home .hero-center .eyebrow { text-shadow: 0 2px 12px rgba(0, 0, 0, .55); }
+.hero-home .hero-lead { color: #f1f3f8; }

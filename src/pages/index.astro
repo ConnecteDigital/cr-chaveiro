@@ -44,6 +44,13 @@ const faq = [
   },
 ];
 
+const trabalhos = [
+  { foto: 'abertura-de-portas', titulo: 'Abertura de portas', texto: 'Porta trancada ou chave perdida? Vamos até você.' },
+  { foto: 'troca-de-miolo', titulo: 'Troca de miolo', texto: 'Segredo novo e chaves novas, sem trocar a fechadura.' },
+  { foto: 'copia-de-chaves', titulo: 'Cópia de chaves', texto: 'Yale, tetra, gorje, multiponto e mais.' },
+  { foto: 'abertura-de-cofres', titulo: 'Abertura de cofres', texto: 'Senha esquecida, chave perdida ou cofre travado.' },
+];
+
 const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro e preciso de: ${servico}.`);
 ---
 
@@ -53,9 +60,16 @@ const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro 
   schema={[faqSchema(faq)]}
 >
   <section class="hero hero-home" id="inicio">
-    <svg class="hero-key" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.7 12.3L20 3" /><path d="M16 7l3 3M18.5 4.5l2 2" />
-    </svg>
+    <img
+      class="hero-bg"
+      src="/fotos/instalacao-fechadura-800.webp"
+      srcset="/fotos/instalacao-fechadura-800.webp 800w, /fotos/instalacao-fechadura-1600.webp 1600w"
+      sizes="100vw"
+      width="1600"
+      height="1198"
+      alt=""
+      fetchpriority="high"
+    />
     <div class="container hero-center">
       <img class="hero-logo" src="/logo-320.webp" srcset="/logo-320.webp 1x, /logo-512.webp 2x" width="170" height="170" alt="" fetchpriority="high" />
       <span class="eyebrow">Santo André · São Bernardo · São Caetano · Diadema · Mauá</span>
@@ -156,6 +170,37 @@ const wa = (servico: string) => whatsappUrl(`Olá! Vim pelo site da CR Chaveiro 
           <Icon name="key" size={30} />
           <div><h3>Todos os tipos de chave</h3><p>Yale, tetra, gorje, multiponto, cadeado, carro, moto e cofre.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="trabalhos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nosso trabalho</span>
+        <h2>Chaveiro na prática</h2>
+        <p>Abertura, troca de segredo, cópias e cofres: serviços que fazemos todos os dias no ABC.</p>
+      </div>
+      <div class="works">
+        {trabalhos.map((t) => (
+          <a class="work" href={wa(t.titulo)} target="_blank" rel="noopener">
+            <img
+              src={`/fotos/${t.foto}-480.webp`}
+              srcset={`/fotos/${t.foto}-480.webp 480w, /fotos/${t.foto}-800.webp 800w`}
+              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 280px"
+              width="800"
+              height="530"
+              alt={`${t.titulo} feita por chaveiro da ${site.name}`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="work-info">
+              <strong>{t.titulo}</strong>
+              <span>{t.texto}</span>
+              <em><Icon name="whatsapp" size={16} /> Pedir no WhatsApp</em>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

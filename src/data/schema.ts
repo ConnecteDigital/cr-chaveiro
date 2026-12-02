@@ -15,7 +15,7 @@ export function localBusinessSchema() {
     '@id': `${site.url}/#empresa`,
     name: site.name,
     url: site.url,
-    logo: `${site.url}/logo.svg`,
+    logo: `${site.url}/logo.png`,
     image: `${site.url}/og.png`,
     telephone: `+${site.phoneDigits}`,
     description: site.description,

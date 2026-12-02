@@ -1,17 +1,23 @@
 ---
-// Logo provisório em código (troque pelo logo oficial quando o cliente enviar).
+// Logo oficial (public/logo-*.webp) + nome ao lado para leitura em tamanho pequeno.
 import { site } from '../data/site';
 interface Props {
   size?: 'sm' | 'lg';
+  showName?: boolean;
 }
-const { size = 'sm' } = Astro.props;
+const { size = 'sm', showName = true } = Astro.props;
+const px = size === 'lg' ? 140 : 52;
 ---
 
-<span class:list={['logo', `logo-${size}`]} aria-label={site.name}>
-  <span class="logo-mark" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.7 12.3L20 3" /><path d="M16 7l3 3M18.5 4.5l2 2" />
-    </svg>
-  </span>
-  <span class="logo-text" aria-hidden="true"><b>CR</b> Chaveiro</span>
+<span class:list={['logo', `logo-${size}`]}>
+  <img
+    src={size === 'lg' ? '/logo-320.webp' : '/logo-160.webp'}
+    srcset={size === 'lg' ? '/logo-320.webp 1x, /logo-512.webp 2x' : '/logo-160.webp 1x, /logo-320.webp 2x'}
+    width={px}
+    height={px}
+    alt={`Logo ${site.name}`}
+    loading={size === 'lg' ? 'lazy' : 'eager'}
+    decoding="async"
+  />
+  {showName && <span class="logo-text">{site.name}</span>}
 </span>

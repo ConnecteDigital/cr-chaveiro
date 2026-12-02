@@ -13,7 +13,7 @@ const enderecoTexto = [e.rua, e.bairro, e.cidade].filter(Boolean).join(', ');
 <footer class="site-footer" id="contato">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <Logo size="lg" />
+      <Logo size="lg" showName={false} />
       <p>Chaveiro residencial, automotivo e comercial no {site.regiao}. Atendemos na loja e no local: casa, empresa ou onde o carro estiver.</p>
       <ul class="footer-contact">
         <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {site.phoneDisplay}</a></li>

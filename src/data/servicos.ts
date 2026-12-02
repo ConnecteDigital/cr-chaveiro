@@ -27,20 +27,20 @@ export const servicos: Servico[] = [
   { categoria: 'Residencial', icon: 'lock', foto: 'instalacao-de-fechaduras', pos: '30% 40%', nome: 'Instalação e troca de fechaduras', resumo: 'Fechaduras de porta, tetra, multiponto, trancas, trincos e ferrolhos.' },
   { categoria: 'Residencial', icon: 'shield', foto: 'conserto-de-fechaduras', pos: '60% 55%', nome: 'Conserto de fechaduras', resumo: 'Fechadura emperrada, chave que não gira, lingueta travada ou maçaneta solta.' },
   { categoria: 'Residencial', icon: 'digital', foto: 'fechadura-digital', pos: '30% 35%', nome: 'Fechadura digital', resumo: 'Instalação, configuração de senhas e digitais, e manutenção de fechaduras eletrônicas.' },
-  { categoria: 'Residencial', icon: 'broken', nome: 'Chave quebrada na fechadura', resumo: 'Retiramos o pedaço preso no miolo e fazemos chave nova.' },
+  { categoria: 'Residencial', icon: 'broken', foto: 'chave-quebrada', pos: '45% 50%', nome: 'Chave quebrada na fechadura', resumo: 'Retiramos o pedaço preso no miolo e fazemos chave nova.' },
   { categoria: 'Residencial', icon: 'gate', nome: 'Fechadura de portão e elétrica', resumo: 'Instalação e conserto de fechadura elétrica, de portão e cadeados.' },
   { categoria: 'Residencial', icon: 'safe', foto: 'abertura-de-cofres', pos: '55% 45%', nome: 'Abertura de cofres', resumo: 'Senha esquecida, chave perdida ou cofre eletrônico travado.' },
   // Automotivo
-  { categoria: 'Automotivo', icon: 'car', nome: 'Abertura de carros', resumo: 'Chave trancada dentro ou perdida. Abrimos sem quebrar vidro, onde o carro estiver.' },
+  { categoria: 'Automotivo', icon: 'car', foto: 'abertura-de-carros', pos: '62% 55%', nome: 'Abertura de carros', resumo: 'Chave trancada dentro ou perdida. Abrimos sem quebrar vidro, onde o carro estiver.' },
   { categoria: 'Automotivo', icon: 'keyCar', nome: 'Cópia de chave de carro', resumo: 'Chave simples, gorje (laser), canivete e codificada. Faça sua chave reserva.' },
   { categoria: 'Automotivo', icon: 'chip', nome: 'Chave codificada (chip)', resumo: 'Codificação de transponder e imobilizador, inclusive com perda de todas as chaves.' },
   { categoria: 'Automotivo', icon: 'remote', nome: 'Chave canivete e controle', resumo: 'Chave canivete nova, troca de carcaça, conserto de botões e programação.' },
   { categoria: 'Automotivo', icon: 'bolt', nome: 'Conserto de ignição', resumo: 'Chave que não gira, volante travado, miolo de ignição gasto ou danificado.' },
   { categoria: 'Automotivo', icon: 'moto', nome: 'Chave de moto', resumo: 'Cópia, chave nova em caso de perda, chave com chip, baú e tanque.' },
   // Comercial
-  { categoria: 'Comercial', icon: 'building', nome: 'Empresas e condomínios', resumo: 'Troca de segredo após saída de funcionários, cópias em quantidade e manutenção.' },
-  { categoria: 'Comercial', icon: 'store', nome: 'Porta de enrolar', resumo: 'Abertura e troca de fechaduras e cadeados de porta de aço.' },
-  { categoria: 'Comercial', icon: 'lock', nome: 'Sistema de chave mestra', resumo: 'Cada porta com sua chave e uma chave mestra que abre todas.' },
+  { categoria: 'Comercial', icon: 'building', foto: 'empresas-e-condominios', pos: '60% 40%', nome: 'Empresas e condomínios', resumo: 'Troca de segredo após saída de funcionários, cópias em quantidade e manutenção.' },
+  { categoria: 'Comercial', icon: 'store', foto: 'porta-de-enrolar', pos: '50% 30%', nome: 'Porta de enrolar', resumo: 'Abertura e troca de fechaduras e cadeados de porta de aço.' },
+  { categoria: 'Comercial', icon: 'lock', foto: 'chave-mestra', pos: '50% 60%', nome: 'Sistema de chave mestra', resumo: 'Cada porta com sua chave e uma chave mestra que abre todas.' },
 ];
 
 export function servicosDaCategoria(c: Categoria) {
